@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Queziop Game Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-animated" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="brand">
+        <a
+          class="brand-mark"
+          href="https://queziop.com"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Queziop — официальный сайт"
+        >
+          Queziop
+        </a>
+        <span class="brand-sub">Interactive Quiz Hub</span>
+      </div>
+      <nav class="nav">
+        <a href="#home">Главная</a>
+        <a href="#quiz">Опросы</a>
+        <a href="#mini">Мини-игры</a>
+        <a href="#about">О проекте</a>
+      </nav>
+      <span class="byline">by bezhenar</span>
+    </header>
+
+    <main>
+      <section id="home" class="hero section">
+        <div class="glass hero-card reveal">
+          <h1>Игровые вопросы Queziop</h1>
+          <p>
+            Неон, динамика и современные игровые темы. Начните опрос, отслеживайте
+            прогресс и добавляйте новые вопросы в реальном времени.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-neon" id="startQuiz">Начать опрос</button>
+            <button class="btn-ghost" id="addQuestionCta">Добавить вопрос</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-value" id="totalQuestions">0</span>
+              <span class="stat-label">вопросов</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="totalPoints">0</span>
+              <span class="stat-label">очков</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="progressPercent">0%</span>
+              <span class="stat-label">прогресс</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quiz" class="section">
+        <div class="section-head">
+          <h2>Интерактивные вопросы</h2>
+          <p>Актуальные темы: жанры, тренды, технологии и игровые сообщества.</p>
+        </div>
+        <div class="quiz-layout">
+          <div class="glass panel reveal">
+            <h3>Прогресс</h3>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-ring" id="progressRing">
+              <span id="progressRingText">0%</span>
+            </div>
+            <div class="tips">
+              <span class="tip">Подсветка активной карточки помогает навигации.</span>
+              <span class="tip">Ответы сохраняются локально.</span>
+            </div>
+          </div>
+          <div class="questions" id="questions"></div>
+        </div>
+      </section>
+
+      <section id="mini" class="section">
+        <div class="section-head">
+          <h2>Мини-игра: Скоростной раунд</h2>
+          <p>Ответьте быстро, чтобы усилить баланс очков.</p>
+        </div>
+        <div class="glass mini-game reveal">
+          <div class="mini-left">
+            <h3>Вызов Queziop</h3>
+            <p id="miniQuestion">Нажмите старт, чтобы получить вопрос.</p>
+            <div class="mini-options" id="miniOptions"></div>
+            <button class="btn-neon" id="miniStart">Старт раунда</button>
+          </div>
+          <div class="mini-right">
+            <div class="score-panel">
+              <span class="score-label">Баланс очков</span>
+              <span class="score-value" id="scoreValue">0</span>
+            </div>
+            <div class="score-hint">
+              Серия правильных ответов увеличивает свечение интерфейса.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section">
+        <div class="section-head">
+          <h2>Добавляйте новые темы</h2>
+          <p>Новые вопросы появляются без перезагрузки страницы.</p>
+        </div>
+        <div class="glass add-form reveal">
+          <label>
+            Тема
+            <input type="text" id="topicInput" placeholder="Например: Киберспорт" />
+          </label>
+          <label>
+            Вопрос
+            <input type="text" id="questionInput" placeholder="Ваш вопрос по играм" />
+          </label>
+          <label>
+            Варианты (через запятую)
+            <input type="text" id="optionsInput" placeholder="A, B, C, D" />
+          </label>
+          <label>
+            Правильный ответ
+            <input type="text" id="answerInput" placeholder="Точный вариант" />
+          </label>
+          <button class="btn-neon" id="addQuestion">Добавить в опрос</button>
+          <div class="form-note">Карточка появится сразу и будет сохранена локально.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="https://www.python.org/" target="_blank" rel="noreferrer">Python</a>
+        <a href="mailto:hello@queziop-quiz.local">Контакты</a>
+        <a href="#home">Ресурсы</a>
+      </div>
+      <div class="footer-info">
+        Python отлично подходит для серверной логики и аналитики игровых данных.
+      </div>
+      <span class="byline">by bezhenar</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
